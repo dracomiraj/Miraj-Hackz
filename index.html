@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miraj Mods</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:Arial;
+    background:#0f172a;
+    color:#fff;
+}
+
+/* HEADER */
+header{
+    background:#020617;
+    padding:15px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    border-bottom:1px solid #0ea5e9;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:#0ea5e9;
+}
+
+/* BUTTON */
+.btn{
+    background:#0ea5e9;
+    padding:10px 20px;
+    border-radius:25px;
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#0284c7;
+    transform:scale(1.05);
+}
+
+/* HERO */
+.hero{
+    text-align:center;
+    padding:80px 20px;
+}
+
+.hero h1{
+    font-size:40px;
+    color:#38bdf8;
+}
+
+.hero p{
+    margin:15px 0;
+    color:#94a3b8;
+}
+
+/* SEARCH */
+.search-box{
+    text-align:center;
+    margin:30px;
+}
+
+.search-box input{
+    padding:12px;
+    width:80%;
+    max-width:400px;
+    border-radius:10px;
+    border:none;
+}
+
+/* GRID */
+.apps{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+/* CARD */
+.card{
+    background:#020617;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    transition:0.3s;
+    border:1px solid #0ea5e9;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 20px #0ea5e9;
+}
+
+.card i{
+    font-size:40px;
+    margin-bottom:10px;
+    color:#0ea5e9;
+}
+
+.card h3{
+    margin:10px 0;
+}
+
+.card p{
+    color:#94a3b8;
+}
+
+/* UPLOAD */
+.upload{
+    text-align:center;
+    padding:40px;
+}
+
+.upload input{
+    display:block;
+    margin:10px auto;
+    padding:10px;
+    width:80%;
+    max-width:300px;
+    border-radius:10px;
+    border:none;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:20px;
+    background:#020617;
+    margin-top:40px;
+    color:#94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<div class="logo">⚡ Miraj Mods</div>
+<a href="https://t.me/MirajMods" class="btn">Join Telegram</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Miraj Mods</h1>
+<p>Premium Mod Apps • Games • Daily Updates</p>
+<a href="https://t.me/MirajMods" class="btn">Join Now</a>
+</section>
+
+<div class="search-box">
+<input type="text" id="search" placeholder="Search apps...">
+</div>
+
+<!-- APPS -->
+<div class="apps" id="apps">
+
+<div class="card">
+<i class="fas fa-bomb"></i>
+<h3>SMS Bomber</h3>
+<p>Unlimited SMS Bombing</p>
+<button class="btn" onclick="openLink('https://t.me/MirajMods/1668')">Download</button>
+</div>
+
+<div class="card">
+<i class="fas fa-film"></i>
+<h3>MovieBox</h3>
+<p>Premium unlocked</p>
+<button class="btn" onclick="openLink('https://t.me/MirajMods/1672')">Download</button>
+</div>
+
+<div class="card">
+<i class="fab fa-youtube"></i>
+<h3>YouTube Premium</h3>
+<p>No ads + background play</p>
+<button class="btn" onclick="openLink('https://t.me/MirajMods/1666')">Download</button>
+</div>
+
+</div>
+
+<!-- UPLOAD -->
+<div class="upload">
+<h2>Upload App</h2>
+
+<input type="text" id="name" placeholder="App Name">
+<input type="text" id="desc" placeholder="Description">
+<input type="text" id="link" placeholder="Telegram Link">
+
+<button class="btn" onclick="addApp()">Upload</button>
+</div>
+
+<footer>
+<p>© 2026 Miraj Mods | All Rights Reserved</p>
+</footer>
+
+<script>
+
+// OPEN LINK
+function openLink(link){
+    window.open(link,'_blank');
+}
+
+// SEARCH
+document.getElementById("search").addEventListener("keyup", function(){
+    let val = this.value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card=>{
+        card.style.display = card.innerText.toLowerCase().includes(val) ? "block" : "none";
+    });
+});
+
+// ADD APP
+function addApp(){
+    let name = document.getElementById("name").value;
+    let desc = document.getElementById("desc").value;
+    let link = document.getElementById("link").value;
+
+    if(!name || !desc || !link){
+        alert("Fill all fields");
+        return;
+    }
+
+    let html = `
+    <div class="card">
+    <i class="fas fa-mobile"></i>
+    <h3>${name}</h3>
+    <p>${desc}</p>
+    <button class="btn" onclick="openLink('${link}')">Download</button>
+    </div>
+    `;
+
+    document.getElementById("apps").innerHTML += html;
+
+    alert("App Added 🚀");
+}
+</script>
+
+</body>
+</html>
